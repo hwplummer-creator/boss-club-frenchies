@@ -1,0 +1,43 @@
+/* Boss Club Frenchies — site styles */
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111111;background:#FFFFFF;-webkit-font-smoothing:antialiased}
+a{color:#111111}a:hover{color:#C8102E}
+h1,h2,h3,p,blockquote,figure{margin:0}
+input,select,textarea,button{font:inherit}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(17,17,17,.35)}
+.navlink{color:#D6D6D6;text-decoration:none;transition:color .2s}.navlink:hover{color:#FF3B4E}
+.btn-gold{transition:background .2s,transform .2s}.btn-gold:hover{background:#A80F22;color:#FFFFFF;transform:translateY(-1px)}
+.btn-ghost{transition:background .2s,color .2s}.btn-ghost:hover{background:#FFFFFF;color:#0B0B0B}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+details[open] .plus{transform:rotate(45deg)}
+.field{padding:14px 16px;border-radius:12px;border:1px solid #3D3D3D;background:#0B0B0B;color:#FFFFFF;outline:none;transition:border-color .2s}.field:focus{border-color:#FF3B4E}
+
+/* Form tabs */
+.tab{background:transparent;color:#FFFFFF;border:1.5px solid #3D3D3D;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;min-height:48px;transition:background .2s,border-color .2s}
+.tab:hover{border-color:#FF3B4E}
+.tab.is-active{background:#D0142C;border-color:#D0142C;font-weight:700}
+.mode-fields{display:contents}
+.mode-fields[hidden]{display:none}
+.form-status{background:#141414;border:1px solid #D0142C;border-radius:16px;padding:16px 20px;color:#FFFFFF;text-align:center;margin:0}
+html{scroll-behavior:smooth}
+img{max-width:100%}
+:focus-visible{outline:3px solid #FF3B4E;outline-offset:3px}
+.menu-toggle{display:none;width:48px;height:48px;border-radius:12px;border:1px solid #3D3D3D;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-toggle span{display:block;width:20px;height:2px;background:#FFFFFF;transition:transform .2s,opacity .2s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:900px){
+  .menu-toggle{display:flex}
+  .header-cta{display:none!important}
+  .site-nav{display:none!important;flex-basis:100%;flex-direction:column;gap:0!important;padding:8px 0 4px}
+  .site-nav.is-open{display:flex!important}
+  .site-nav a{padding:14px 0;border-top:1px solid #262626;font-size:17px}
+}
+@media (max-width:640px){
+  h1{font-size:60px!important}
+  h1 span{font-size:64px!important}
+  h2{font-size:42px!important}
+  h2 span{font-size:46px!important}
+  section:not(#top){padding-top:72px!important;padding-bottom:72px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
