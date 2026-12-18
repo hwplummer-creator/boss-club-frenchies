@@ -40,7 +40,7 @@ The holiday-litter gallery (`assets/images/gallery/puppy-1.jpg` … `puppy-8.jpg
 
 | File | Where it shows | Best shape |
 |---|---|---|
-| `hero.jpg` | Top of the page | Tall, 4 × 5 |
+| `hero.jpg` | Top of the page (currently the logo on black) | Tall, 4 × 5 |
 | `about-damien.jpg` | "Welcome to the club" | Square |
 | `gallery/puppy-1.jpg` … `puppy-8.jpg` | Litters section gallery | Tall, 3 × 4 |
 | `dam.jpg`, `sire.jpg` | The Parents | Wide, 16 × 11 |
@@ -73,6 +73,13 @@ When the site opens, Damien's spinning logo video (`assets/videos/logo-intro.mp4
 ## Holiday litter videos
 
 The 8 holiday videos in the Litters section are in `assets/videos/`. They were shrunk from the originals (about 20–40 MB each) to 1–4 MB each, at 540 × 960, so they load quickly. They only download when someone taps play, and only one plays at a time. To swap one out, replace `holiday-N.mp4`, plus its cover image `holiday-N.jpg`, with a file of the same name.
+
+## Page speed (lazy loading)
+
+- The header logo and the top-of-page image load right away. Every other photo loads only as visitors scroll near it.
+- Each holiday video's cover image is added only when its spot scrolls near the screen. The video itself downloads only when someone taps play.
+- The intro video downloads only when the intro is actually going to play, so it's skipped on repeat visits and for reduce-motion settings.
+- The YouTube player loads only after someone clicks the thumbnail.
 
 ## Things still to fill in
 
