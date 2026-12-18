@@ -18,6 +18,9 @@
       intro.remove();
     } else {
       document.body.classList.add('intro-open');
+      introVideo.poster = introVideo.dataset.poster;
+      introVideo.src = introVideo.dataset.src;
+      introVideo.preload = 'auto';
       document.getElementById('intro-skip').addEventListener('click', closeIntro);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeIntro(); });
       introVideo.addEventListener('ended', closeIntro);
@@ -112,6 +115,23 @@
       wrap.appendChild(f);
       yt.replaceWith(wrap);
     });
+  }
+
+  // Lazy videos: attach the cover image and video file only when scrolled near
+  var lazyVids = document.querySelectorAll('video.lazy-video');
+  function wake(v) {
+    if (v.dataset.loaded) return;
+    v.poster = v.dataset.poster;
+    v.src = v.dataset.src;
+    v.dataset.loaded = '1';
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { wake(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '400px 0px' });
+    lazyVids.forEach(function (v) { io.observe(v); });
+  } else {
+    lazyVids.forEach(wake);
   }
 
   // Holiday videos: pause the others when one starts
