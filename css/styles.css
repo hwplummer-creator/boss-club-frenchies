@@ -10,7 +10,18 @@ input,select,textarea,button{font:inherit}
 details summary{list-style:none}details summary::-webkit-details-marker{display:none}
 details[open] .plus{transform:rotate(45deg)}
 .field{padding:14px 16px;border-radius:12px;border:1px solid #3D3D3D;background:#0B0B0B;color:#FFFFFF;outline:none;transition:border-color .2s}.field:focus{border-color:#FF3B4E}
+.pup-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.pup-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 
+/* Opening intro */
+.intro{position:fixed;inset:0;z-index:1000;background:#FFFFFF;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;transition:opacity .7s ease,visibility .7s}
+.intro video{width:100%;max-width:1100px;height:auto;display:block}
+.intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-skip{position:absolute;right:24px;bottom:24px;background:#000000;color:#FFFFFF;border:0;border-radius:999px;padding:14px 22px;font:600 15px Inter,system-ui,sans-serif;min-height:48px;cursor:pointer;transition:background .2s}
+.intro-skip:hover{background:#D0142C}
+html.no-intro .intro{display:none}
+@media (max-width:700px){.intro{padding:0}.intro video{max-width:none;height:62vh;object-fit:cover}}
+body.intro-open{overflow:hidden}
 /* Form tabs */
 .tab{background:transparent;color:#FFFFFF;border:1.5px solid #3D3D3D;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;min-height:48px;transition:background .2s,border-color .2s}
 .tab:hover{border-color:#FF3B4E}
