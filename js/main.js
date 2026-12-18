@@ -1,5 +1,33 @@
-// Boss Club Frenchies — form tabs and submission
+// Boss Club Frenchies — opening intro, form tabs and submission
 (function () {
+  // Opening intro: plays the spinning logo once per visit, then fades into the site.
+  var intro = document.getElementById('intro');
+  var introVideo = document.getElementById('intro-video');
+  var seen = false;
+  try { seen = sessionStorage.getItem('bcf-intro-seen') === '1'; } catch (e) {}
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function closeIntro() {
+    if (!intro || intro.classList.contains('is-done')) return;
+    intro.classList.add('is-done');
+    document.body.classList.remove('intro-open');
+    try { sessionStorage.setItem('bcf-intro-seen', '1'); } catch (e) {}
+    setTimeout(function () { if (introVideo) introVideo.pause(); }, 800);
+  }
+  if (intro) {
+    if (seen || reduce) {
+      intro.remove();
+    } else {
+      document.body.classList.add('intro-open');
+      document.getElementById('intro-skip').addEventListener('click', closeIntro);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeIntro(); });
+      introVideo.addEventListener('ended', closeIntro);
+      introVideo.addEventListener('error', closeIntro);
+      var p = introVideo.play();
+      if (p && p.catch) p.catch(closeIntro);   // if the browser blocks playback, go straight to the site
+      setTimeout(closeIntro, 15000);           // safety net
+    }
+  }
+
   var copy = {
     puppy:  { type: 'Puppy waitlist',          notes: 'Tell us about your household and why a Frenchie', submit: 'Send my application' },
     senior: { type: 'Adopt / foster a senior', notes: 'What kind of senior would fit your home?',         submit: 'Send adoption interest' },
@@ -43,7 +71,7 @@
       .then(function (r) {
         status.hidden = false;
         if (r.ok) { status.textContent = "Thank you! We'll be in touch soon."; form.reset(); setMode('puppy'); }
-        else { status.textContent = 'Something went wrong. Please try again or message us on TikTok.'; }
+        else { status.textContent = 'Something went wrong. Please try again or message us on Instagram.'; }
       })
       .catch(function () { status.hidden = false; status.textContent = 'Network error. Please try again.'; })
       .finally(function () { btn.disabled = false; });
@@ -66,6 +94,37 @@
       });
     });
   }
+
+  // Latest YouTube video: swap the thumbnail for the player on click.
+  // The "UU..." playlist is the channel's uploads, so the newest video always plays first.
+  var yt = document.getElementById('yt-latest');
+  if (yt) {
+    yt.addEventListener('click', function (e) {
+      e.preventDefault();
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;grid-column:1 / -1;aspect-ratio:16 / 9;border-radius:24px;overflow:hidden;background:#000';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=' + yt.dataset.playlist + '&autoplay=1&rel=0';
+      f.title = 'Latest Boss Club Frenchies video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+      wrap.appendChild(f);
+      yt.replaceWith(wrap);
+    });
+  }
+
+  // Holiday videos: pause the others when one starts
+  // Spinning logo: respect "reduce motion" settings by showing the still frame
+  var logo = document.getElementById('logo-spin');
+  if (logo && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    logo.removeAttribute('autoplay'); logo.pause();
+  }
+
+  var vids = document.querySelectorAll('video[controls]');
+  vids.forEach(function (v) {
+    v.addEventListener('play', function () { vids.forEach(function (o) { if (o !== v) o.pause(); }); });
+  });
 
   // Footer year
   var y = document.getElementById('year');
